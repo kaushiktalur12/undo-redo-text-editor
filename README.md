@@ -172,31 +172,7 @@ The editor keeps two stacks of text snapshots.
 - Status Bar Updates
 - Window Resizing
 
-## 📸 Screenshots
 
-### Main Window
-![Main window](screenshots/01-main-window.png)
-
-### Running from VS Code
-![Running from VS Code](screenshots/02-vscode-run.png)
-
-### Typing Text
-![Typing text](screenshots/03-typing-text.png)
-
-### File Menu
-![File menu](screenshots/04-file-menu.png)
-
-### Edit Menu
-![Edit menu](screenshots/05-edit-menu.png)
-
-### Undo Operation
-![Undo](screenshots/06-undo.png)
-
-### Save File Dialog
-![Save dialog](screenshots/07-save-dialog.png)
-
-### View Saved Files
-![Saved files list](screenshots/08-view-saved-files.png)
 
 ## 🎯 Objectives
 
