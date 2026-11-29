@@ -1,113 +1,57 @@
-Undo-Redo Text Editor
+# 📝 Undo-Redo Text Editor
 
-A lightweight Windows text editor written in C using the native Win32 API. It demonstrates how a stack data structure can power undo and redo in a real GUI application.
+A lightweight Windows desktop text editor built in C using the Win32 API. It uses the **stack data structure** to provide undo and redo, and lets users create, open, save, and manage plain text files through a simple graphical interface.
 
-Features
-Create, open, and save plain text (.txt) files
-Undo and redo (up to 100 steps) backed by two stacks
-View the list of files saved in the SavedFiles folder
-Keyboard shortcuts for common actions
-Status bar showing the last action and the current file
-Resizable window; cursor position preserved across undo/redo
-Handles both \n and \r\n line endings when opening files
-Keyboard Shortcuts
-Shortcut	Action
-Ctrl + N	New file
-Ctrl + O	Open file
-Ctrl + S	Save file
-Ctrl + Z	Undo
-Ctrl + Y	Redo
-How Undo/Redo Works
+## 📌 Overview
 
-The editor keeps two stacks of text snapshots:
+Undo-Redo Text Editor is a GUI application developed as an academic Data Structures project. It shows how stacks work in a real application. Every change to the text is recorded as a snapshot. One stack stores earlier versions (undo) and another stores undone versions (redo), so users can move backward and forward through their edits.
 
-Undo stack: each time the text changes, the previous version is pushed here.
-Redo stack: when you undo, the current text is pushed here so you can redo it.
+The project shows how a core data structure can be used in everyday software, with a native Windows interface and file handling.
 
-Making a new edit after an undo clears the redo stack, like in most editors. Each stack holds at most 100 snapshots; when full, the oldest one is discarded.
+## ✨ Features
 
-Requirements
-Windows 10 / 11
-A C compiler: MinGW-w64 (GCC) or MSVC
-(Optional) VS Code to edit and run from its terminal
-How to Build and Run
-Step 1: Clone the repository
-bash
-git clone https://github.com/<your-username>/undo-redo-text-editor.git
-cd undo-redo-text-editor
-Step 2: Compile
+- 📄 Create, open, and save `.txt` files
+- ↩️ Undo (Ctrl+Z) and ↪️ Redo (Ctrl+Y), up to 100 steps
+- 📂 View all saved files from the `SavedFiles` folder
+- ⌨️ Keyboard shortcuts for common actions
+  - Ctrl+N: New
+  - Ctrl+O: Open
+  - Ctrl+S: Save
+  - Ctrl+Z: Undo
+  - Ctrl+Y: Redo
+- 📊 Status bar showing the last action and current file
+- 🖥️ Resizable window with auto-adjusting layout
+- 🎯 Cursor position preserved after undo/redo
+- 🔄 Handles both `\n` and `\r\n` line endings
+- 🛡️ Memory-safe stack handling with error messages
 
-Open a terminal (PowerShell or the VS Code terminal) in the project folder.
+## 🛠️ Tech Stack
 
-MinGW (GCC):
+**Language**
+- C
 
-bash
-gcc main.c -o UndoRedoEditor.exe -mwindows -lcomdlg32
+**GUI**
+- Win32 API (Windows.h)
+- Common Dialogs (commdlg.h)
 
-MSVC (Developer Command Prompt):
+**Data Structure**
+- Stack (array-based, dynamically allocated strings)
 
-bash
-cl main.c user32.lib gdi32.lib comdlg32.lib /link /SUBSYSTEM:WINDOWS /OUT:UndoRedoEditor.exe
-Step 3: Run
-bash
-.\UndoRedoEditor.exe
+**Tools**
+- GCC (MinGW-w64) / MSVC
+- Visual Studio Code
+- Git & GitHub
 
-The editor window opens. A SavedFiles folder is created automatically next to the executable.
+## 📂 Project Structure
 
-How to Use (with Screenshots)
-1. Main window
-
-When the program starts you get an empty editor with a status bar showing Status: Ready | File: Untitled.
-
-Main window
-
-2. Run from VS Code
-
-You can compile and run directly from the VS Code terminal. The editor opens as a separate window.
-
-Running from VS Code
-
-3. Type some text
-
-Start typing in the editing area. The status bar changes to Text modified and every change is recorded in the undo stack.
-
-Typing text
-
-4. File menu
-
-The File menu has New, Open, Save, View Saved Files, and Exit.
-
-File menu
-
-5. Edit menu
-
-The Edit menu has Undo (Ctrl+Z) and Redo (Ctrl+Y).
-
-Edit menu
-
-6. Undo
-
-Press Ctrl+Z (or Edit → Undo) to go back to the previous version of the text. The status bar shows Undo successful. If there is nothing left to undo or redo, you will see Nothing to undo / Nothing to redo.
-
-Undo
-
-7. Save a file
-
-Press Ctrl+S (or File → Save). The Save As dialog opens in the SavedFiles folder. Enter a file name and click Save.
-
-Save dialog
-
-8. View saved files
-
-Choose File → View Saved Files to see a list of every .txt file in the SavedFiles folder. After saving, the status bar shows the full path of the current file.
-
-Saved files list
-
-Project Structure
-.
-├── main.c              # Full source code
+```
+Undo-Redo-Text-Editor/
+│
+├── main.c
 ├── README.md
-├── screenshots/        # Images used in this README
+├── .gitignore
+│
+├── screenshots/
 │   ├── 01-main-window.png
 │   ├── 02-vscode-run.png
 │   ├── 03-typing-text.png
@@ -116,21 +60,179 @@ Project Structure
 │   ├── 06-undo.png
 │   ├── 07-save-dialog.png
 │   └── 08-view-saved-files.png
-└── SavedFiles/         # Created automatically when saving files
+│
+└── SavedFiles/        (created automatically)
+```
 
+## ⚙️ Requirements
 
+**Hardware**
+- Any PC that runs Windows 10 / 11
+- 2GB RAM or above
+- 10MB free storage
 
-Limitations
-Maximum document size is 100,000 characters
-Undo history is capped at 100 steps
-ANSI text only (no Unicode support yet)
-Undo stores full-text snapshots, which is simple but memory-heavy for large files
-Possible Improvements
-Unicode (UTF-8 / UTF-16) support
-Store diffs instead of full snapshots
-Unsaved-changes warning on exit
-Find and replace
-Font and word-wrap options
-License
+**Software**
+- Windows 10 / 11
+- GCC (MinGW-w64) or MSVC compiler
+- VS Code (optional)
+- Git (optional)
 
+## 🚀 Installation
 
+**Clone the repository**
+
+```bash
+git clone https://github.com/your-username/Undo-Redo-Text-Editor.git
+```
+
+**Move into the project folder**
+
+```bash
+cd Undo-Redo-Text-Editor
+```
+
+**Compile the program**
+
+MinGW (GCC):
+
+```bash
+gcc main.c -o UndoRedoEditor.exe -mwindows -lcomdlg32
+```
+
+MSVC (Developer Command Prompt):
+
+```bash
+cl main.c user32.lib gdi32.lib comdlg32.lib /link /SUBSYSTEM:WINDOWS /OUT:UndoRedoEditor.exe
+```
+
+**Run the application**
+
+```bash
+.\UndoRedoEditor.exe
+```
+
+A `SavedFiles` folder is created automatically on first run.
+
+## 💻 How to Use
+
+**Step 1**
+
+Run `UndoRedoEditor.exe`. The editor opens with an empty document.
+
+**Step 2**
+
+Type text in the editing area. The status bar shows `Text modified`.
+
+**Step 3**
+
+Use the **Edit** menu or shortcuts:
+- Undo: Ctrl+Z
+- Redo: Ctrl+Y
+
+**Step 4**
+
+Save your work with **File → Save** (Ctrl+S). Choose a file name in the Save As dialog.
+
+**Step 5**
+
+Open an existing file with **File → Open** (Ctrl+O).
+
+**Step 6**
+
+See all saved files with **File → View Saved Files**.
+
+**Step 7**
+
+Start a fresh document with **File → New** (Ctrl+N), or close the program with **File → Exit**.
+
+## 🧠 How Undo/Redo Works
+
+The editor keeps two stacks of text snapshots.
+
+| Stack | Purpose |
+|-------|---------|
+| **Undo Stack** | Stores the previous version every time the text changes |
+| **Redo Stack** | Stores the current version when you undo, so you can redo it |
+
+**Rules**
+1. A new edit pushes the previous text onto the Undo Stack.
+2. Undo pops the Undo Stack and pushes the current text onto the Redo Stack.
+3. Redo pops the Redo Stack and pushes the current text onto the Undo Stack.
+4. Making a new edit after an undo clears the Redo Stack.
+5. Each stack holds at most 100 snapshots. The oldest is discarded when full.
+
+## 📊 Modules
+
+- Stack Implementation (push, pop, clear)
+- Undo / Redo Manager
+- Text Change Detection
+- File Handling (New, Open, Save)
+- Saved Files Viewer
+- Menu and Keyboard Shortcut Handler
+- Status Bar Updates
+- Window Resizing
+
+## 📸 Screenshots
+
+### Main Window
+![Main window](screenshots/01-main-window.png)
+
+### Running from VS Code
+![Running from VS Code](screenshots/02-vscode-run.png)
+
+### Typing Text
+![Typing text](screenshots/03-typing-text.png)
+
+### File Menu
+![File menu](screenshots/04-file-menu.png)
+
+### Edit Menu
+![Edit menu](screenshots/05-edit-menu.png)
+
+### Undo Operation
+![Undo](screenshots/06-undo.png)
+
+### Save File Dialog
+![Save dialog](screenshots/07-save-dialog.png)
+
+### View Saved Files
+![Saved files list](screenshots/08-view-saved-files.png)
+
+## 🎯 Objectives
+
+- Demonstrate the practical use of the stack data structure.
+- Implement undo and redo like a real text editor.
+- Build a native Windows GUI using the Win32 API.
+- Practice dynamic memory management in C.
+- Provide simple and reliable file handling.
+
+## ⚠️ Limitations
+
+- Maximum document size is 100,000 characters.
+- Undo history is limited to 100 steps.
+- ANSI text only (no Unicode support yet).
+- Full-text snapshots use more memory for large files.
+- Windows only.
+
+## 🚧 Future Enhancements
+
+- Unicode (UTF-8 / UTF-16) support
+- Store only changes (diffs) instead of full snapshots
+- Unsaved-changes warning on exit
+- Find and Replace
+- Cut, Copy, and Paste menu options
+- Font and word-wrap settings
+- Multiple tabs
+- Dark mode
+
+## 📚 References
+
+- Microsoft Win32 API Documentation
+- C Programming Language Documentation
+- Data Structures: Stack Concepts
+- MinGW-w64 Documentation
+- Git and GitHub Documentation
+
+## 📄 License
+
+This project was developed for academic and educational purposes. You are free to use and modify it for learning and research with proper attribution.
