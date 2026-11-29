@@ -51,16 +51,6 @@ Undo-Redo-Text-Editor/
 ├── README.md
 ├── .gitignore
 │
-├── screenshots/
-│   ├── 01-main-window.png
-│   ├── 02-vscode-run.png
-│   ├── 03-typing-text.png
-│   ├── 04-file-menu.png
-│   ├── 05-edit-menu.png
-│   ├── 06-undo.png
-│   ├── 07-save-dialog.png
-│   └── 08-view-saved-files.png
-│
 └── SavedFiles/        (created automatically)
 ```
 
