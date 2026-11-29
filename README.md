@@ -117,6 +117,9 @@ Project Structure
 │   ├── 07-save-dialog.png
 │   └── 08-view-saved-files.png
 └── SavedFiles/         # Created automatically when saving files
+
+
+
 Limitations
 Maximum document size is 100,000 characters
 Undo history is capped at 100 steps
@@ -130,4 +133,4 @@ Find and replace
 Font and word-wrap options
 License
 
-This project is released under the MIT License. Feel free to use and modify it.
+
